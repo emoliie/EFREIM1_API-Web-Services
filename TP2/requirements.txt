@@ -1,0 +1,2 @@
+requests
+ipykernel  # uniquement pour le notebook tp2.ipynb

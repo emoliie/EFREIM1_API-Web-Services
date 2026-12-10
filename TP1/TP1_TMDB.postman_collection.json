@@ -1,0 +1,512 @@
+{
+  "info": {
+    "_postman_id": "467e751a-35c6-478a-8c26-c5050ff0677e",
+    "name": "TP1 - API TMDB",
+    "description": "Requêtes du TP1 sur l'API TMDB (v3).\n\n**Configuration** : mettre sa clé API TMDB dans la variable `api_key` de l'environnement *TMDB*. Elle est ajoutée automatiquement à chaque requête (paramètre `api_key`).\n\nURL de base : `https://api.themoviedb.org/3`",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "api_key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "query",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Exercice 1.1 - Recherche d'un film par titre",
+      "description": "Rechercher un film par son titre.",
+      "item": [
+        {
+          "name": "Rechercher Inception",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search/movie?query=Inception&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search",
+                "movie"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "Inception"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "`GET /search/movie` : recherche un film par titre.\n\n- `query` : titre recherché\n- `language` : langue de la réponse\n\nLa réponse contient `results[]` avec l'`id` TMDB de chaque film (Inception = 27205)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 1.2 - Recherche avec filtres multiples",
+      "description": "Rechercher des films avec au moins 3 filtres.",
+      "item": [
+        {
+          "name": "Films de 2010 notés 7,5 et plus",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/discover/movie?primary_release_year=2010&vote_average.gte=7.5&vote_count.gte=1000&sort_by=vote_average.desc&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "discover",
+                "movie"
+              ],
+              "query": [
+                {
+                  "key": "primary_release_year",
+                  "value": "2010"
+                },
+                {
+                  "key": "vote_average.gte",
+                  "value": "7.5"
+                },
+                {
+                  "key": "vote_count.gte",
+                  "value": "1000"
+                },
+                {
+                  "key": "sort_by",
+                  "value": "vote_average.desc"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "`GET /discover/movie` : recherche avec filtres.\n\n- `primary_release_year` : année de sortie\n- `vote_average.gte` : note TMDB minimale\n- `vote_count.gte` : nombre minimal de votes\n- `sort_by` : tri par note décroissante"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 2 - Détails d'un film",
+      "description": "Obtenir les détails d'un film à partir de son ID TMDB.",
+      "item": [
+        {
+          "name": "Détails d'Inception",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/27205?language=fr-FR&append_to_response=credits",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "27205"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "append_to_response",
+                  "value": "credits"
+                }
+              ]
+            },
+            "description": "`GET /movie/{id}` : détails d'un film (titre, date de sortie, synopsis, note...).\n\n`append_to_response=credits` ajoute la liste des acteurs."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 3 - Rechercher un acteur par nom",
+      "description": "Trouver l'ID TMDB d'un acteur.",
+      "item": [
+        {
+          "name": "Rechercher Leonardo DiCaprio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search/person?query=Leonardo DiCaprio",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search",
+                "person"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "Leonardo DiCaprio"
+                }
+              ]
+            },
+            "description": "`GET /search/person` : recherche une personne par son nom.\n\nL'ID TMDB de Leonardo DiCaprio est **6193**."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 4 - Filmographie d'un acteur",
+      "description": "Obtenir la filmographie d'un acteur à partir de son ID TMDB.",
+      "item": [
+        {
+          "name": "Filmographie de Leonardo DiCaprio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/person/6193/movie_credits?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "person",
+                "6193",
+                "movie_credits"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "`GET /person/{id}/movie_credits` : films de l'acteur.\n\n`cast[]` liste les films où il joue, avec l'`id` de chaque film."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 5 - Films populaires",
+      "description": "Obtenir les 30 films les plus populaires.",
+      "item": [
+        {
+          "name": "Films populaires - page 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/popular?language=fr-FR&page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "popular"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "`GET /movie/popular` renvoie 20 films par page.\n\nPage 1 = films 1 à 20."
+          },
+          "response": []
+        },
+        {
+          "name": "Films populaires - page 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/popular?language=fr-FR&page=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "popular"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Page 2 = films 21 à 40 : on garde les 10 premiers pour arriver à 30."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 6 - Comparaison des notes d'un acteur",
+      "description": "Comparer les notes TMDB de plusieurs films de Leonardo DiCaprio.",
+      "item": [
+        {
+          "name": "1. ID de l'acteur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search/person?query=Leonardo DiCaprio",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search",
+                "person"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "Leonardo DiCaprio"
+                }
+              ]
+            },
+            "description": "Recherche l'acteur : ID **6193**."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Films de l'acteur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/person/6193/movie_credits?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "person",
+                "6193",
+                "movie_credits"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Liste ses films. IDs retenus : 27205, 1422, 11324, 68718, 106646, 597, 640."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Inception (27205)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/27205?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "27205"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails et note (`vote_average`) d'Inception."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Les Infiltrés (1422)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/1422?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "1422"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails et note des Infiltrés."
+          },
+          "response": []
+        },
+        {
+          "name": "5. Shutter Island (11324)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/11324?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "11324"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails et note de Shutter Island."
+          },
+          "response": []
+        },
+        {
+          "name": "6. Django Unchained (68718)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/68718?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "68718"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails et note de Django Unchained."
+          },
+          "response": []
+        },
+        {
+          "name": "7. Le Loup de Wall Street (106646)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/106646?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "106646"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails et note du Loup de Wall Street."
+          },
+          "response": []
+        },
+        {
+          "name": "8. Titanic (597)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/597?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "597"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails et note de Titanic."
+          },
+          "response": []
+        },
+        {
+          "name": "9. Arrête-moi si tu peux (640)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/640?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "640"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            },
+            "description": "Détails et note d'Arrête-moi si tu peux."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.themoviedb.org/3"
+    }
+  ]
+}
